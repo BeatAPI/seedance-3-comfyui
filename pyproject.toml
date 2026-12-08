@@ -1,0 +1,14 @@
+[project]
+name = "seedance-3-comfyui"
+description = "Seedance 3 watchlist integration running today on BeatAPI live Seedance 2.5 & 2.5 Flash (up to 4K, 30s, 50 omni refs, edit & extend)."
+version = "1.0.0"
+license = { file = "LICENSE" }
+dependencies = ["Pillow>=10.0.0"]
+
+[project.urls]
+Repository = "https://github.com/BeatAPI/seedance-3-comfyui"
+Homepage = "https://beatapi.io/seedance-2.5-api"
+
+[tool.comfy]
+PublisherId = "beatapi"
+DisplayName = "BeatAPI Seedance 3 Nodes"
