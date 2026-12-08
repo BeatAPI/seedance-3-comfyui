@@ -35,6 +35,21 @@ class TestNodes(unittest.TestCase):
             "https://cdn.beatapi.io/out.mp4",
         )
 
+    def test_workflows_reference_registered_nodes(self):
+        import json
+
+        wf_dir = ROOT / "workflows"
+        files = sorted(wf_dir.glob("*.json"))
+        self.assertGreaterEqual(len(files), 2)
+        registered = set(mod_nodes.NODE_CLASS_MAPPINGS.keys())
+        for wf_file in files:
+            data = json.loads(wf_file.read_text(encoding="utf-8"))
+            node_types = {n.get("type") for n in data.get("nodes", [])}
+            self.assertTrue(
+                node_types & registered,
+                f"{wf_file.name} does not reference any registered node from {registered}",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
