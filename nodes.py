@@ -103,10 +103,56 @@ class BeatAPISeedance3VideoNode:
         return (extract_media_url(task), str(task["id"]))
 
 
+class BeatAPISeedance3VideoSaver:
+    """Download a BeatAPI generated video_url to disk (zero extra dependencies)."""
+
+    CATEGORY = "BeatAPI/Seedance 3"
+    RETURN_TYPES = ("STRING", "INT")
+    RETURN_NAMES = ("file_path", "bytes_written")
+    FUNCTION = "save_video"
+    OUTPUT_NODE = True
+
+    @classmethod
+    def INPUT_TYPES(cls) -> Dict[str, Any]:
+        return {
+            "required": {
+                "video_url": ("STRING", {"forceInput": True}),
+                "filename_prefix": ("STRING", {"default": "beatapi_seedance_3"}),
+                "output_dir": ("STRING", {"default": "output"}),
+            },
+            "optional": {
+                "timeout_seconds": ("INT", {"default": 120, "min": 15, "max": 600}),
+            },
+        }
+
+    def save_video(
+        self,
+        video_url: str,
+        filename_prefix: str = "beatapi_seedance_3",
+        output_dir: str = "output",
+        timeout_seconds: int = 120,
+    ) -> Tuple[str, int]:
+        import pathlib
+        import time
+        import urllib.request
+
+        safe_prefix = "".join(ch if ch.isalnum() or ch in ("-", "_") else "_" for ch in filename_prefix).strip("_") or "beatapi_video"
+        dest_dir = pathlib.Path(output_dir)
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        dest = dest_dir / f"{safe_prefix}_{int(time.time())}.mp4"
+        req = urllib.request.Request(video_url, headers={"User-Agent": "beatapi-comfyui/1.1.0"})
+        with urllib.request.urlopen(req, timeout=int(timeout_seconds)) as resp:
+            data = resp.read()
+        dest.write_bytes(data)
+        return (str(dest.resolve()), len(data))
+
+
 NODE_CLASS_MAPPINGS = {
     "BeatAPISeedance3VideoNode": BeatAPISeedance3VideoNode,
+    "BeatAPISeedance3VideoSaver": BeatAPISeedance3VideoSaver,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
     "BeatAPISeedance3VideoNode": "BeatAPI Seedance 3 Video (seedance-2.5)",
+    "BeatAPISeedance3VideoSaver": "BeatAPI Seedance 3 Save Video (MP4)",
 }

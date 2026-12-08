@@ -1,12 +1,12 @@
 {
-  "last_node_id": 2,
-  "last_link_id": 1,
+  "last_node_id": 3,
+  "last_link_id": 2,
   "nodes": [
     {
       "id": 1,
       "type": "LoadImage",
       "pos": [
-        80,
+        60,
         180
       ],
       "size": [
@@ -39,7 +39,7 @@
       "id": 2,
       "type": "BeatAPISeedance3VideoNode",
       "pos": [
-        460,
+        420,
         180
       ],
       "size": [
@@ -60,7 +60,9 @@
         {
           "name": "video_url",
           "type": "STRING",
-          "links": null
+          "links": [
+            2
+          ]
         },
         {
           "name": "task_id",
@@ -78,6 +80,48 @@
         "720p",
         "16:9"
       ]
+    },
+    {
+      "id": 3,
+      "type": "BeatAPISeedance3VideoSaver",
+      "pos": [
+        900,
+        180
+      ],
+      "size": [
+        340,
+        160
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video_url",
+          "type": "STRING",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "file_path",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "bytes_written",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BeatAPISeedance3VideoSaver"
+      },
+      "widgets_values": [
+        "beatapi_seedance_3_i2v",
+        "output",
+        120
+      ]
     }
   ],
   "links": [
@@ -88,6 +132,14 @@
       2,
       0,
       "IMAGE"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "STRING"
     ]
   ],
   "groups": [],
