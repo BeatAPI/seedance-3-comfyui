@@ -16,7 +16,7 @@ Run **BeatAPI's Seedance 3.0 / Seedance 3 pipeline** (`seedance-2.5`) inside Com
 
 - **Live Model Page & Playground:** [beatapi.io/seedance-2.5-api](https://beatapi.io/seedance-2.5-api)
 - **All BeatAPI Models:** [beatapi.io/models](https://beatapi.io/models)
-- **Get a BeatAPI API Key:** [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys)
+- **Get a BeatAPI API Key:** [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys)
 
 ## Architecture
 
@@ -65,7 +65,7 @@ Restart ComfyUI and search for **`BeatAPI Seedance 3`** in the node menu.
 
 ### Option 2: API Key Configuration
 
-Create a BeatAPI Bearer key at [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys), then either:
+Create a BeatAPI Bearer key at [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys), then either:
 1. Export `BEATAPI_API_KEY="sk-your-beatapi-key"` before launching ComfyUI (recommended so keys are never stored inside saved workflow JSONs), **or**
 2. Paste the key directly into the node's optional `api_key` widget for quick testing.
 
@@ -128,7 +128,7 @@ Take advantage of ByteDance Seedance 2.5's **two-tier cost workflow** (`seedance
 
 | HTTP Status | Meaning | How to Fix |
 | --- | --- | --- |
-| `401 Unauthorized` | Missing or invalid `BEATAPI_API_KEY` | Generate or rotate your Bearer key at [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys). |
+| `401 Unauthorized` | Missing or invalid `BEATAPI_API_KEY` | Generate or rotate your Bearer key at [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys). |
 | `402 Payment Required` | Insufficient USD balance for selected tier | Top up your BeatAPI balance; failed jobs are refunded automatically. |
 | `413 / 415` | Upload file exceeds size limit or unsupported MIME | Keep images/audio ≤ 50 MB and videos ≤ 100 MB; send raw bytes with exact `Content-Type` & `Content-Length`. |
 | `422 Unprocessable Entity` | Parameter outside live model contract | Verify resolution, aspect ratio, duration, and reference counts against the live model spec. |
@@ -165,6 +165,9 @@ Verifies node registration (`NODE_CLASS_MAPPINGS`), input schema integrity, URL 
 
 ## Related BeatAPI Projects
 
+- **Using Seedance 2.5 in Claude (MCP Guide):** [beatapi.io/blog/how-to-use-seedance-2-5-in-claude](https://beatapi.io/blog/how-to-use-seedance-2-5-in-claude)
+- **Seedance 2.5 n8n Video Automation Tutorial:** [beatapi.io/blog/seedance-2-5-n8n-video-automation](https://beatapi.io/blog/seedance-2-5-n8n-video-automation)
+- **Seedance 2.5 API Pricing & Guide:** [beatapi.io/blog/seedance-2-5-api-pricing](https://beatapi.io/blog/seedance-2-5-api-pricing) · [beatapi.io/blog/seedance-2-5-guide](https://beatapi.io/blog/seedance-2-5-guide)
 - **Live BeatAPI Model Page & Playground:** [beatapi.io/seedance-2.5-api](https://beatapi.io/seedance-2.5-api)
 - **Seedance 2.5 Flash API:** [beatapi.io/seedance-2.5-flash-api](https://beatapi.io/seedance-2.5-flash-api)
 - **BeatAPI Model Directory:** [beatapi.io/models](https://beatapi.io/models)

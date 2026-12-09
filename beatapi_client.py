@@ -24,7 +24,7 @@ def resolve_api_key(explicit: str = "") -> str:
     if not key:
         raise BeatAPIError(
             "Missing BeatAPI API key. Pass api_key in the node or set BEATAPI_API_KEY "
-            "(create one at https://beatapi.io/dashboard/api-keys)."
+            "(create one at https://beatapi.io/dashboard/apikeys)."
         )
     return key
 
